@@ -129,15 +129,14 @@ def cruise_available(available):
   return cs
 
 
-class TestMadsLateralSurvivesMainOff(OpenpilotTestCase):
-  """LX3 behavior, not an option: cruise engages both, but turning cruise main off leaves lateral engaged and the LFA
-  button is what switches it off"""
+class TestMadsMainCruiseAndLfaButton(OpenpilotTestCase):
+  """LX3 behavior, same as any other car: cruise main engages both and switches both off, matching the panda, which
+  exits lateral on every ACC-main falling edge. The LFA button toggles lateral without touching cruise."""
   def setup_method(self):
     mocker = self._fixture("mocker")
     self.mads, self.sd = make_mads(mocker, MadsSteeringModeOnBrake.REMAIN_ACTIVE)
     self.mads.main_enabled_toggle = True
     self.mads.allow_always = True  # every Hyundai CAN-FD car gets this, so the LFA button works with cruise main off
-    self.mads.keep_lateral_on_main_off = True  # set from the platform flag on the LX3
 
   def _main_on(self):
     self.sd.CS_prev = cruise_available(False)
@@ -152,9 +151,11 @@ class TestMadsLateralSurvivesMainOff(OpenpilotTestCase):
     self._main_on()
     assert self.sd.events_sp.has(EventNameSP.lkasEnable)
 
-  def test_cruise_main_off_leaves_lateral_engaged(self):
+  def test_cruise_main_off_disengages_lateral(self):
+    # route 69fb86b6677ce882/0000020f--b70c2d26da: MADS stayed enabled through main-off while the panda dropped lateral,
+    # so every steering frame was blocked until the watchdog or the mismatch counter caught it
     self._main_off()
-    assert not self.sd.events_sp.has(EventNameSP.lkasDisable)
+    assert self.sd.events_sp.has(EventNameSP.lkasDisable)
 
   def test_cruise_main_engage_follows_the_general_setting(self):
     # nothing special on the engage side: the cruise-main button brings lateral up exactly as on any other
@@ -162,11 +163,6 @@ class TestMadsLateralSurvivesMainOff(OpenpilotTestCase):
     self.mads.main_enabled_toggle = False
     self._main_on()
     assert not self.sd.events_sp.has(EventNameSP.lkasEnable)
-
-  def test_main_off_still_disables_lateral_on_other_cars(self):
-    self.mads.keep_lateral_on_main_off = False
-    self._main_off()
-    assert self.sd.events_sp.has(EventNameSP.lkasDisable)
 
   def test_lkas_button_switches_lateral_off_on_its_own(self):
     self.mads.enabled = True

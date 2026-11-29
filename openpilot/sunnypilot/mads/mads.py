@@ -9,7 +9,6 @@ from openpilot.cereal import log, custom
 
 from opendbc.car import structs
 from opendbc.car.hyundai.values import HyundaiFlags
-from opendbc.sunnypilot.car.hyundai.values import HyundaiFlagsSP
 from openpilot.common.params import Params
 from openpilot.sunnypilot.mads.helpers import MadsSteeringModeOnBrake, read_steering_mode_param, MADS_NO_ACC_MAIN_BUTTON
 from openpilot.sunnypilot.mads.state import StateMachine, GEARS_ALLOW_PAUSED_SILENT
@@ -41,7 +40,6 @@ class ModularAssistiveDrivingSystem:
     self.stock_lfa_off_failed = False
     self.stock_lfa_auto_suppressing = False
     self.stock_lfa_auto_suppress_failed = False
-    self.keep_lateral_on_main_off = False
     self.allow_always = False
     self.no_main_cruise = False
     self.selfdrive = selfdrive
@@ -64,10 +62,6 @@ class ModularAssistiveDrivingSystem:
     self.main_enabled_toggle = self.params.get_bool("MadsMainCruiseAllowed")
     self.steering_mode_on_brake = read_steering_mode_param(self.CP, self.CP_SP, self.params)
     self.unified_engagement_mode = self.params.get_bool("MadsUnifiedEngagementMode")
-    # Palisade LX3: the cruise-main button engages cruise and lateral together like any other stock-supported car, but
-    # turning it off only turns cruise off. Lateral is the LFA button's to switch off, and it survives a cruise cancel,
-    # which the stock-cruise handoff makes safe. Not a user option.
-    self.keep_lateral_on_main_off = bool(self.CP_SP.flags & HyundaiFlagsSP.CANFD_ADRV_LATERAL_TAKEOVER)
 
   def read_params(self):
     self.main_enabled_toggle = self.params.get_bool("MadsMainCruiseAllowed")
@@ -224,8 +218,11 @@ class ModularAssistiveDrivingSystem:
         else:
           self.events_sp.add(EventNameSP.lkasEnable)
 
-    # on cars that keep lateral through a cruise-main off, the LFA button is what switches lateral off
-    if not CS.cruiseState.available and not self.no_main_cruise and not self.keep_lateral_on_main_off:
+    # cruise-main off switches lateral off on every car, the Palisade LX3 included: the panda exits lateral on the
+    # falling edge of ACC main unconditionally (MADS_DISENGAGE_REASON_ACC_MAIN_OFF), so keeping MADS engaged here leaves
+    # openpilot commanding frames the panda drops. On route 69fb86b6677ce882/0000020f--b70c2d26da that was 5 of 5
+    # main-off presses: limp wheel with no alert for 0.8-2.0 s, then steerFaultTemporary or controlsMismatchLateral.
+    if not CS.cruiseState.available and not self.no_main_cruise:
       self.events.remove(EventName.buttonEnable)
       if self.selfdrive.CS_prev.cruiseState.available:
         self.events_sp.add(EventNameSP.lkasDisable)
