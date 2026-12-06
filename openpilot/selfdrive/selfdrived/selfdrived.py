@@ -118,7 +118,8 @@ class SelfdriveD:
     self.disengage_on_accelerator = self.params.get_bool("DisengageOnAccelerator")
     openpilot_enabled = self.params.get_bool("OpenpilotEnabledToggle")
 
-    car_recognized = self.CP.brand != 'mock'
+    # The Telluride has a firmware match even though its dashcam interface uses the mock brand.
+    car_recognized = self.CP.brand != 'mock' or self.CP.carFingerprint == "KIA_TELLURIDE_LQ2"
 
     # cleanup old params
     if not self.CP.alphaLongitudinalAvailable:
