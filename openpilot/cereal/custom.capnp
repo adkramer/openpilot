@@ -469,6 +469,7 @@ struct CarStateSP @0xb86e6369214c01c8 {
   stockLfaOffFailed @4 :Bool;    # it did not switch off after the last attempt
   stockLfaAutoSuppressing @5 :Bool;    # auto-suppress is switching the car's own lane centering off at HDA arm
   stockLfaAutoSuppressFailed @6 :Bool; # auto-suppress ran out of attempts; stock HDA keeps the steering
+  commaSteeringConfirmed @7 :Bool;     # display-only: fresh Kia relay and MDPS feedback match a recent active comma request
 }
 
 struct LiveMapDataSP @0xf416ec09499d9d19 {
