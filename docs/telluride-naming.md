@@ -46,3 +46,10 @@ same build name; some compact prompts wrap it across two lines.
   GitHub repository `adkramer/openpilot`, branch `lq2-lx3` and separate `kia`
   Dashcam Mode build are unchanged. Local edits do not update an installed
   device or the published branch.
+
+## Home screen and screensaver follow-up
+
+- `openpilot/selfdrive/ui/mici/layouts/home.py`: add top padding to the home
+  wordmark and position the version row below the measured title height.
+- `openpilot/system/ui/sunnypilot/widgets/screen_saver.py`: replace the moving
+  sunnypilot wordmark with Telluride LQ2 Dev and size it for both display layouts.

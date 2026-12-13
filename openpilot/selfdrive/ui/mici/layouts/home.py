@@ -220,19 +220,19 @@ class MiciHomeLayout(Widget):
       self._wake_pending = False
       self._wake_start = rl.get_time()
 
-    # TODO: why is there extra space here to get it to be flush?
-    text_pos = rl.Vector2(self.rect.x - 2 + HOME_PADDING, self.rect.y - 16)
+    text_pos = rl.Vector2(self.rect.x - 2 + HOME_PADDING, self.rect.y + HOME_PADDING)
+    title_height = self._openpilot_label.get_content_height(self._openpilot_label.rect.width)
     title_progress = self._wake_progress(*WAKE_TITLE[:2])
     title_y = text_pos.y + WAKE_TITLE[2] * (1.0 - title_progress) ** 3
     self._openpilot_label.set_position(text_pos.x, title_y)
     self._openpilot_label.render()
-    self._fade_in(rl.Rectangle(self.rect.x, title_y, self.rect.width, self._openpilot_label.font_size + 16), title_progress)
+    self._fade_in(rl.Rectangle(self.rect.x, title_y, self.rect.width, title_height + HOME_PADDING), title_progress)
 
     if self._version_text is not None:
       # release branch
       release_branch = self._version_text[1] in RELEASE_BRANCHES
       version_progress = self._wake_progress(*WAKE_VERSION[:2])
-      version_y = text_pos.y + self._openpilot_label.font_size + 16 + WAKE_VERSION[2] * (1.0 - version_progress) ** 3
+      version_y = text_pos.y + title_height + HOME_PADDING + WAKE_VERSION[2] * (1.0 - version_progress) ** 3
       version_pos = rl.Rectangle(text_pos.x, version_y, 100, 44)
       self._version_label.set_text(self._version_text[0])
       self._version_label.set_position(version_pos.x, version_pos.y)

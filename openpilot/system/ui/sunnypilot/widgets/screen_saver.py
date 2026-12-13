@@ -31,8 +31,8 @@ class ScreenSaverSP(Widget):
     self._hue = 150
     self.color = rl.color_from_hsv(self._hue, 1, 1)
 
-    self.text = "sunnypilot"
-    self.font_size = 50 if self._is_mici else 200
+    self.text = "Telluride LQ2 Dev"
+    self.font_size = 38 if self._is_mici else 150
     self._start_time = None
     self._dismiss = False
     self._screensaver_timeout = 300
