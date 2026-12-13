@@ -19,12 +19,12 @@ PERSONALITY_TO_INT = log.LongitudinalPersonality.schema.enumerants
 # Description constants
 DESCRIPTIONS = {
   "OpenpilotEnabledToggle": tr_noop(
-    "Use the sunnypilot system for adaptive cruise control and lane keep driver assistance. " +
+    "Enable driver assistance. On the Telluride, Kia controls adaptive cruise. " +
     "Your attention is required at all times to use this feature."
   ),
-  "DisengageOnAccelerator": tr_noop("When enabled, pressing the accelerator pedal will disengage sunnypilot."),
+  "DisengageOnAccelerator": tr_noop("When enabled, pressing the accelerator pedal will disengage Telluride LQ2 Dev."),
   "LongitudinalPersonality": tr_noop(
-    "In aggressive mode, sunnypilot will follow lead cars closer and more confidently accelerate towards the max speed. " +
+    "On supported cars, aggressive mode follows lead cars closer and accelerates more confidently towards the max speed. " +
     "Relaxed lets the driving model decide your speed, regardless of max speed. Relaxed is recommended. " +
     "On supported cars, you can cycle through these personalities with your steering wheel distance button."
   ),
@@ -32,7 +32,7 @@ DESCRIPTIONS = {
     "Receive alerts to steer back into the lane when your vehicle drifts over a detected lane line " +
     "without a turn signal activated while driving over 31 mph (50 km/h)."
   ),
-  "AlwaysOnDM": tr_noop("Enable driver monitoring even when sunnypilot is not engaged."),
+  "AlwaysOnDM": tr_noop("Enable driver monitoring even when Telluride LQ2 Dev is not engaged."),
   'RecordFront': tr_noop("Upload data from the driver facing camera and help improve the driver monitoring algorithm."),
   "IsMetric": tr_noop("Display speed in km/h instead of mph."),
   "RecordAudio": tr_noop("Record and store microphone audio while driving. The audio will be included in the dashcam video in comma connect."),
@@ -47,7 +47,7 @@ class TogglesLayout(Widget):
     # param, title, desc, icon, needs_restart
     self._toggle_defs = {
       "OpenpilotEnabledToggle": (
-        lambda: tr("Enable sunnypilot"),
+        lambda: tr("Enable Telluride LQ2 Dev"),
         DESCRIPTIONS["OpenpilotEnabledToggle"],
         "chffr_wheel.png",
         True,
@@ -103,7 +103,7 @@ class TogglesLayout(Widget):
     self._toggles: dict[str, ListItem] = {}
     self._initial_cruise_speed = ListItem(
       title=lambda: tr("Initial Max Speed"),
-      description=lambda: tr("Max speed when engaging openpilot. If you are already driving faster, your current speed is used. " +
+      description=lambda: tr("Max speed when engaging Telluride LQ2 Dev. If you are already driving faster, your current speed is used. " +
                              "Resume restores the previous max speed. Changes apply the next time you engage."),
       action_item=InitialCruiseSpeedControl(),
       icon="speed_limit.png",
@@ -128,7 +128,7 @@ class TogglesLayout(Widget):
       # Make description callable for live translation
       additional_desc = ""
       if needs_restart and not locked:
-        additional_desc = tr("Changing this setting will restart sunnypilot if the car is powered on.")
+        additional_desc = tr("Changing this setting will restart Telluride LQ2 Dev if the car is powered on.")
       toggle.set_description(lambda og_desc=toggle.description, add_desc=additional_desc: tr(og_desc) + (" " + tr(add_desc) if add_desc else ""))
 
       # track for engaged state updates

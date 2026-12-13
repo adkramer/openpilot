@@ -387,8 +387,8 @@ class TrainingGuide(Widget):
     nxt = self._next
     loader = TextureLoader()
 
-    welcome = HeroStep("bg_welcome", tr_noop("Welcome to openpilot"),
-                       tr_noop("Let's review the functionality and limitations of openpilot before getting started."),
+    welcome = HeroStep("bg_welcome", tr_noop("Welcome to Telluride LQ2 Dev"),
+                       tr_noop("These examples are generic. The Telluride uses Kia cruise control and separate steering settings."),
                        loader)
     welcome.add_control(GuideButton(tr_noop("Begin Training"), nxt, rl.WHITE), BEGIN_RECT)
 
@@ -401,7 +401,7 @@ class TrainingGuide(Widget):
     dm_record.add_control(GuideButton(tr_noop("No"), lambda: self._record_front(False), _shade(TEAL[0], -0.55), rl.WHITE), DM_NO_RECT)
     dm_record.add_control(GuideButton(tr_noop("Yes"), lambda: self._record_front(True), rl.WHITE), DM_YES_RECT)
 
-    finish = HeroStep("bg_finish", tr_noop("Congratulations! You have completed openpilot training."),
+    finish = HeroStep("bg_finish", tr_noop("Congratulations! You have completed Telluride LQ2 Dev training."),
                       (
                         tr_noop("This guide can be replayed at any time from the device settings."),
                         tr_noop("To read more about openpilot, visit github.com/commaai/openpilot and join the community at discord.comma.ai."),
@@ -412,12 +412,12 @@ class TrainingGuide(Widget):
 
     self._steps: list[Step] = [
       welcome,
-      SectionStep(1, tr_noop("What is openpilot?"), (
-        tr_noop("openpilot is an advanced driver assistance system."),
+      SectionStep(1, tr_noop("What is Telluride LQ2 Dev?"), (
+        tr_noop("Telluride LQ2 Dev is an advanced driver assistance system."),
         Span(tr_noop("A driver assistance system is not a self-driving car."), underline=True),
         (
-          tr_noop("This means openpilot is designed to work with you, not without you."),
-          tr_noop("Your attention is required at all times to drive with openpilot."),
+          tr_noop("This means Telluride LQ2 Dev is designed to work with you, not without you."),
+          tr_noop("Your attention is required at all times to drive with Telluride LQ2 Dev."),
         ),
       ), NAVY, nxt),
       ChecklistStep(tr_noop("Before we continue, please confirm the following:"), (
@@ -426,80 +426,80 @@ class TrainingGuide(Widget):
         tr_noop("I will be ready to take over at any time!"),
       ), "check", GREEN, nxt),
       PhotoStep("path", tr_noop("The Driving Path"), (
-        tr_noop("openpilot uses the road-facing camera to plan the best path to drive."),
+        tr_noop("Telluride LQ2 Dev uses the road-facing camera to plan the best path to drive."),
         tr_noop("Alongside this path, lane lines are displayed in white and road edges are displayed in red."),
       ), tr_noop("Tap the driving path to continue"), "path", NAVY, loader, PATH_RECT, nxt),
       PhotoStep("lead", tr_noop("The Lead Car Indicator"), ((
         tr_noop("The lead car indicator is displayed as a triangle under the lead car."),
-        tr_noop("openpilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."),
-        tr_noop("If no triangle is present, your car may be using its stock ACC system, and some openpilot features may not be available."),
+        tr_noop("Telluride LQ2 Dev can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."),
+        tr_noop("If no triangle is present, your car may be using its stock ACC system, and some Telluride LQ2 Dev features may not be available."),
         "–",
         Span(tr_noop("Tap the lead car indicator"), bold=True),
       ),), None, "lead", NAVY, loader, LEAD_RECT, nxt),
-      SectionStep(2, tr_noop("How to engage and control openpilot"), (
+      SectionStep(2, tr_noop("How to engage and control Telluride LQ2 Dev"), (
         (
-          tr_noop("openpilot is controlled using your car's cruise control inputs."),
+          tr_noop("Cruise and steering controls depend on your vehicle and settings."),
           tr_noop("These are usually located on the steering wheel or on a control lever near the steering column."),
         ),
       ), TEAL, nxt),
-      PhotoStep("engage", tr_noop("Engage openpilot"), (
+      PhotoStep("engage", tr_noop("Engage Telluride LQ2 Dev"), (
         (
-          tr_noop("When you are ready to engage openpilot at a comfortable speed, engage the cruise control system and press “SET” to begin."),
-          tr_noop("A green border will appear around the screen whenever openpilot is engaged."),
+          tr_noop("The example shows cruise control. On the Telluride, setting cruise speed does not confirm steering assistance."),
+          tr_noop("A green display alone does not confirm that the vehicle is responding to steering commands."),
         ),
       ), tr_noop("Tap “SET” in the image to continue"), "set", TEAL, loader, SET_RECT, nxt),
       PhotoStep("driver", tr_noop("Driver Monitoring"), (
         (
-          tr_noop("openpilot monitors your awareness through the device's driver-facing camera."),
-          tr_noop("If openpilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."),
+          tr_noop("Telluride LQ2 Dev monitors your awareness through the device's driver-facing camera."),
+          tr_noop("If Telluride LQ2 Dev senses that your eyes aren't on the road, the system will go through a series of alerts and actions."),
         ),
       ), tr_noop("Tap the driver to continue"), "driver", TEAL, loader, DRIVER_RECT, nxt),
       PhotoStep("distracted", tr_noop("Distracted Driving"), (
         (
           tr_noop("You must pay attention at all times."),
-          tr_noop("If you are distracted, openpilot will show alerts of increasing severity, and you will be locked out from engaging."),
-          tr_noop("If the problem persists, the system will begin decelerating the vehicle."),
+          tr_noop("If you are distracted, Telluride LQ2 Dev will show alerts of increasing severity, and you will be locked out from engaging."),
+          tr_noop("Do not rely on the system to slow the vehicle if you are distracted."),
         ),
       ), tr_noop("Tap the alert to continue"), "alert", TEAL, loader, ALERT_RECT, nxt, draw_distracted_screen),
       dm_record,
       PhotoStep("max_speed", tr_noop("Adjust the Max Speed"), (
         tr_noop("Press + or - on your cruise control inputs to adjust the max speed shown in the upper left corner."),
-        tr_noop("This is only a maximum, not a set speed. openpilot may drive slower for curves, the road scene, red lights, and stop signs."),
+        tr_noop("On the Telluride, Kia cruise control manages speed. Do not rely on this build to slow for curves or stop for signals."),
       ), tr_noop("Tap the max speed to continue"), "max_speed", TEAL, loader, MAX_SPEED_RECT, nxt),
-      SectionStep(3, tr_noop("How to change lanes with openpilot"), (
+      SectionStep(3, tr_noop("How to change lanes with Telluride LQ2 Dev"), (
         (
-          tr_noop("If you are traveling above 20 mph (32 km/h), openpilot can perform a lane change."),
+          tr_noop("If you are traveling above 20 mph (32 km/h), Telluride LQ2 Dev can perform a lane change."),
           tr_noop("Keep in mind that it is not capable of checking if a lane change is safe. This is your job."),
-          tr_noop("Once initiated, openpilot will change lanes regardless if another vehicle is present."),
+          tr_noop("Once initiated, Telluride LQ2 Dev will change lanes regardless if another vehicle is present."),
         ),
       ), GRAY, nxt),
       PhotoStep("lane_change", tr_noop("Perform Lane Change"), (
         (
-          tr_noop("With openpilot engaged, turn on your signal and check your surroundings."),
+          tr_noop("With Telluride LQ2 Dev engaged, turn on your signal and check your surroundings."),
           tr_noop("When it's safe, gently nudge the steering wheel towards your desired lane."),
-          tr_noop("The sequence of turn signal and wheel nudge will prompt openpilot to change lanes."),
+          tr_noop("The sequence of turn signal and wheel nudge will prompt Telluride LQ2 Dev to change lanes."),
         ),
       ), tr_noop("Tap the steering wheel to continue"), "wheel", GRAY, loader, WHEEL_RECT, nxt),
-      SectionStep(4, tr_noop("How to disengage openpilot"), (
-        tr_noop("When you encounter a potentially unsafe situation or need to exit a highway, disengage openpilot by pressing the brake pedal."),
+      SectionStep(4, tr_noop("How to disengage Telluride LQ2 Dev"), (
+        tr_noop("Take over immediately in unsafe situations. Braking may cancel cruise without disengaging steering assistance."),
       ), BLUE, nxt),
       SectionStep("limited", tr_noop("Limited Features"), (
-        tr_noop("Keep in mind that openpilot will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."),
+        tr_noop("Keep in mind that Telluride LQ2 Dev will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."),
         tr_noop("You must stay alert and be ready to retake control of the vehicle at all times."),
       ), BLUE, nxt, BODY_GAP),
-      PhotoStep("disengage", tr_noop("Disengage openpilot"), (
+      PhotoStep("disengage", tr_noop("Disengage Telluride LQ2 Dev"), (
         (
-          tr_noop("While openpilot is engaged, you may keep your hands on the wheel to override steering controls."),
-          tr_noop("Both steering and distance to the lead car will be managed by openpilot until the brake pedal is pressed to disengage."),
+          tr_noop("While Telluride LQ2 Dev is engaged, you may keep your hands on the wheel to override steering controls."),
+          tr_noop("Check steering and cruise status separately. Steering may remain active after braking, depending on your settings."),
         ),
       ), tr_noop("Tap the brake pedal to continue"), "pedal", BLUE, loader, PEDAL_RECT, nxt),
-      ChecklistStep(tr_noop("Let's review. openpilot can:"), (
+      ChecklistStep(tr_noop("Let's review. Telluride LQ2 Dev can:"), (
         tr_noop("Determine a path to drive."),
-        tr_noop("Maintain a maximum speed."),
-        tr_noop("Maintain a safe distance from a lead car."),
+        tr_noop("Work alongside factory cruise control."),
+        tr_noop("Display detected lead vehicles."),
         tr_noop("Change lanes with driver assistance."),
       ), "check", GREEN, nxt),
-      ChecklistStep(tr_noop("openpilot cannot:"), (
+      ChecklistStep(tr_noop("Telluride LQ2 Dev cannot:"), (
         tr_noop("Stay engaged while the driver is distracted."),
         tr_noop("See other cars during a lane change."),
         tr_noop("Avoid construction barriers, cones, or pedestrians."),

@@ -4,12 +4,12 @@
     "severity": 0
   },
   "Offroad_ConnectivityNeededPrompt": {
-    "text": "Update check needed. Connect to the internet to check for updates. If you don't connect, sunnypilot won't engage in %1.",
+    "text": "Update check needed. Connect to the internet to check for updates. If you don't connect, Telluride LQ2 Dev won't engage in %1.",
     "severity": 0,
     "_comment": "Set extra field to number of days"
   },
   "Offroad_ConnectivityNeeded": {
-    "text": "Connect to the internet. sunnypilot won't automatically start until it connects to the internet to check for updates.",
+    "text": "Connect to the internet. Telluride LQ2 Dev won't start automatically until it checks for updates.",
     "severity": 1
   },
   "Offroad_UpdateFailed": {
@@ -53,11 +53,11 @@
     "severity": 1
   },
   "Offroad_CarUnrecognized": {
-    "text": "Car not recognized. sunnypilot was unable to identify your car. It's either unsupported or its ECUs are not recognized. Please select your vehicle manually at https://www.sunnylink.ai/. Need help? Visit https://community.sunnypilot.ai/",
+    "text": "Car not recognized. Telluride LQ2 Dev was unable to identify your car. It's either unsupported or its ECUs are not recognized. Please select your vehicle manually at https://www.sunnylink.ai/.",
     "severity": 0
   },
   "Offroad_Recalibration": {
-    "text": "Device mount changed. sunnypilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.",
+    "text": "Device mount changed. Telluride LQ2 Dev detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.",
     "severity": 0
   },
   "Offroad_OSMUpdateRequired": {
@@ -69,7 +69,7 @@
     "severity": 0
   },
   "Offroad_ExcessiveActuation": {
-    "text": "Excessive %1 actuation. This was detected on your last drive. Please visit https://community.sunnypilot.ai/ and share your device's Dongle ID for troubleshooting.",
+    "text": "Excessive %1 actuation. This was detected on your last drive. Contact the Telluride LQ2 Dev maintainer for troubleshooting.",
     "severity": 1,
     "_comment": "Set extra field to lateral or longitudinal."
   },

@@ -135,7 +135,7 @@ EVENTS_SP: dict[int, dict[str, Alert | AlertCallbackType]] = {
       Priority.LOWEST, VisualAlert.none, AudibleAlert.none, 0.),
     ET.NO_ENTRY: Alert(
       "Gear not D",
-      "openpilot Unavailable",
+      "Assist Unavailable",
       AlertStatus.normal, AlertSize.mid,
       Priority.LOW, VisualAlert.none, AudibleAlert.none, 0.),
   },
@@ -185,11 +185,11 @@ EVENTS_SP: dict[int, dict[str, Alert | AlertCallbackType]] = {
   # MADS pauses lateral, stays paused while this is present, and resumes silently when it clears
   EventNameSP.stockLateralActive: {
     ET.WARNING: Alert(
-      "openpilot steering paused",
+      "Steering assist paused",
       "Steer manually",
       AlertStatus.userPrompt, AlertSize.mid,
       Priority.LOWER, VisualAlert.none, AudibleAlert.none, .2),
-    ET.NO_ENTRY: NoEntryAlert("openpilot steering paused"),
+    ET.NO_ENTRY: NoEntryAlert("Steering assist paused"),
   },
 
   # the ADAS ECU has flagged this road as HDA-eligible with ACC engaged (Palisade LX3): it will take the steering once
@@ -197,7 +197,7 @@ EVENTS_SP: dict[int, dict[str, Alert | AlertCallbackType]] = {
   EventNameSP.hdaRoadLateral: {
     ET.WARNING: Alert(
       "HDA road, stock lane centering",
-      "openpilot steering paused",
+      "Steering assist paused",
       AlertStatus.userPrompt, AlertSize.mid,
       Priority.LOWER, VisualAlert.none, AudibleAlert.none, .2),
     ET.NO_ENTRY: NoEntryAlert("HDA road, stock lane centering"),
@@ -244,7 +244,7 @@ EVENTS_SP: dict[int, dict[str, Alert | AlertCallbackType]] = {
   # shown as a warning because MADS no-entry alerts are not displayed while openpilot is PCM-enabled
   EventNameSP.lkasBlockedByStockLateral: {
     ET.WARNING: Alert(
-      "openpilot Unavailable",
+      "Assist Unavailable",
       "Cancel cruise to resume steering",
       AlertStatus.normal, AlertSize.mid,
       Priority.LOW, VisualAlert.none, AudibleAlert.refuse, 3.),

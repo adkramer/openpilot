@@ -17,7 +17,8 @@ from openpilot.system.ui.widgets.label import UnifiedLabel
 class MiciHomeLayoutSP(MiciHomeLayout):
   def __init__(self):
     super().__init__()
-    self._openpilot_label = UnifiedLabel("sunnypilot", font_size=88, font_weight=FontWeight.AUDIOWIDE, max_width=480, wrap_text=False)
+    # Telluride LQ2 Dev is wider than the old sunnypilot wordmark, so it needs a smaller size to fit the home screen
+    self._openpilot_label = UnifiedLabel("Telluride LQ2 Dev", font_size=42, font_weight=FontWeight.AUDIOWIDE, max_width=480, wrap_text=False)
 
   def _set_chestnut_visibility(self):
     usb_connected = ui_state.usb_connected

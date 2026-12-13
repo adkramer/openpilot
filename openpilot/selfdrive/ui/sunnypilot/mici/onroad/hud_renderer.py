@@ -13,7 +13,7 @@ from openpilot.selfdrive.ui.sunnypilot.onroad.blind_spot_indicators import Blind
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 
-COMMA_STEERING_LABEL = "COMMA STEERING"
+COMMA_STEERING_LABEL = "LQ2 STEERING"
 COMMA_STEERING_NARROW_LABEL = "COMMA\nSTEERING"
 COMMA_STEERING_TIMEOUT = 0.15  # s, carStateSP publishes at 100 Hz
 COMMA_STEERING_FONT_SIZE = 20

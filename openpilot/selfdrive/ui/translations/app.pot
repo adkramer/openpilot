@@ -334,12 +334,13 @@ msgstr ""
 msgid "Driver Distracted"
 msgstr ""
 
+#: openpilot/selfdrive/ui/layouts/onboarding.py
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Welcome to openpilot"
+msgid "Welcome to Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Let's review the functionality and limitations of openpilot before getting started."
+msgid "These examples are generic. The Telluride uses Kia cruise control and separate steering settings."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -347,7 +348,7 @@ msgid "Improve Driver Monitoring"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Congratulations! You have completed openpilot training."
+msgid "Congratulations! You have completed Telluride LQ2 Dev training."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -379,7 +380,7 @@ msgid "Finish Training"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "What is openpilot?"
+msgid "What is Telluride LQ2 Dev?"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -399,11 +400,11 @@ msgid "The Lead Car Indicator"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "How to engage and control openpilot"
+msgid "How to engage and control Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Engage openpilot"
+msgid "Engage Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -435,7 +436,7 @@ msgid "Tap the max speed to continue"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "How to change lanes with openpilot"
+msgid "How to change lanes with Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -447,7 +448,7 @@ msgid "Tap the steering wheel to continue"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "How to disengage openpilot"
+msgid "How to disengage Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -455,7 +456,7 @@ msgid "Limited Features"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Disengage openpilot"
+msgid "Disengage Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -463,11 +464,11 @@ msgid "Tap the brake pedal to continue"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Let's review. openpilot can:"
+msgid "Let's review. Telluride LQ2 Dev can:"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "openpilot cannot:"
+msgid "Telluride LQ2 Dev cannot:"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -479,7 +480,7 @@ msgid "Your preference can be changed at any time in Settings. Would you like to
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "openpilot is an advanced driver assistance system."
+msgid "Telluride LQ2 Dev is an advanced driver assistance system."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -495,7 +496,7 @@ msgid "I will be ready to take over at any time!"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "openpilot uses the road-facing camera to plan the best path to drive."
+msgid "Telluride LQ2 Dev uses the road-facing camera to plan the best path to drive."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -507,15 +508,15 @@ msgid "Press + or - on your cruise control inputs to adjust the max speed shown 
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "This is only a maximum, not a set speed. openpilot may drive slower for curves, the road scene, red lights, and stop signs."
+msgid "On the Telluride, Kia cruise control manages speed. Do not rely on this build to slow for curves or stop for signals."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "When you encounter a potentially unsafe situation or need to exit a highway, disengage openpilot by pressing the brake pedal."
+msgid "Take over immediately in unsafe situations. Braking may cancel cruise without disengaging steering assistance."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Keep in mind that openpilot will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."
+msgid "Keep in mind that Telluride LQ2 Dev will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -527,11 +528,11 @@ msgid "Determine a path to drive."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Maintain a maximum speed."
+msgid "Work alongside factory cruise control."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Maintain a safe distance from a lead car."
+msgid "Display detected lead vehicles."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -559,11 +560,11 @@ msgid "A driver assistance system is not a self-driving car."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "This means openpilot is designed to work with you, not without you."
+msgid "This means Telluride LQ2 Dev is designed to work with you, not without you."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Your attention is required at all times to drive with openpilot."
+msgid "Your attention is required at all times to drive with Telluride LQ2 Dev."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -571,15 +572,15 @@ msgid "The lead car indicator is displayed as a triangle under the lead car."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "openpilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
+msgid "Telluride LQ2 Dev can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "If no triangle is present, your car may be using its stock ACC system, and some openpilot features may not be available."
+msgid "If no triangle is present, your car may be using its stock ACC system, and some Telluride LQ2 Dev features may not be available."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "openpilot is controlled using your car's cruise control inputs."
+msgid "Cruise and steering controls depend on your vehicle and settings."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -587,19 +588,19 @@ msgid "These are usually located on the steering wheel or on a control lever nea
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "When you are ready to engage openpilot at a comfortable speed, engage the cruise control system and press “SET” to begin."
+msgid "The example shows cruise control. On the Telluride, setting cruise speed does not confirm steering assistance."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "A green border will appear around the screen whenever openpilot is engaged."
+msgid "A green display alone does not confirm that the vehicle is responding to steering commands."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "openpilot monitors your awareness through the device's driver-facing camera."
+msgid "Telluride LQ2 Dev monitors your awareness through the device's driver-facing camera."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "If openpilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
+msgid "If Telluride LQ2 Dev senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -607,15 +608,15 @@ msgid "You must pay attention at all times."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "If you are distracted, openpilot will show alerts of increasing severity, and you will be locked out from engaging."
+msgid "If you are distracted, Telluride LQ2 Dev will show alerts of increasing severity, and you will be locked out from engaging."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "If the problem persists, the system will begin decelerating the vehicle."
+msgid "Do not rely on the system to slow the vehicle if you are distracted."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "If you are traveling above 20 mph (32 km/h), openpilot can perform a lane change."
+msgid "If you are traveling above 20 mph (32 km/h), Telluride LQ2 Dev can perform a lane change."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -623,11 +624,11 @@ msgid "Keep in mind that it is not capable of checking if a lane change is safe.
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Once initiated, openpilot will change lanes regardless if another vehicle is present."
+msgid "Once initiated, Telluride LQ2 Dev will change lanes regardless if another vehicle is present."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "With openpilot engaged, turn on your signal and check your surroundings."
+msgid "With Telluride LQ2 Dev engaged, turn on your signal and check your surroundings."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -635,15 +636,15 @@ msgid "When it's safe, gently nudge the steering wheel towards your desired lane
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "The sequence of turn signal and wheel nudge will prompt openpilot to change lanes."
+msgid "The sequence of turn signal and wheel nudge will prompt Telluride LQ2 Dev to change lanes."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "While openpilot is engaged, you may keep your hands on the wheel to override steering controls."
+msgid "While Telluride LQ2 Dev is engaged, you may keep your hands on the wheel to override steering controls."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Both steering and distance to the lead car will be managed by openpilot until the brake pedal is pressed to disengage."
+msgid "Check steering and cruise status separately. Steering may remain active after braking, depending on your settings."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
@@ -729,10 +730,6 @@ msgid "ERROR"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Welcome to sunnypilot"
-msgstr ""
-
-#: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
 msgstr ""
 
@@ -749,7 +746,7 @@ msgid "You must accept the Terms of Service in order to use sunnypilot."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
-msgid "Decline, uninstall sunnypilot"
+msgid "Decline, uninstall Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
@@ -781,11 +778,11 @@ msgid "Preview the driver facing camera to ensure that driver monitoring has goo
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
+msgid "Telluride LQ2 Dev requires the device to be mounted within 4° left or right and within 5° up or 9° down."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
-msgid "Review the rules, features, and limitations of sunnypilot"
+msgid "Review the rules, features, and limitations of Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
@@ -966,11 +963,11 @@ msgid "Enable"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
+msgid "When enabled, pressing the accelerator pedal will disengage Telluride LQ2 Dev."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable driver monitoring even when sunnypilot is not engaged."
+msgid "Enable driver monitoring even when Telluride LQ2 Dev is not engaged."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
@@ -990,11 +987,11 @@ msgid "Driving Personality"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Changing this setting will restart sunnypilot if the car is powered on."
+msgid "Changing this setting will restart Telluride LQ2 Dev if the car is powered on."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Enable sunnypilot"
+msgid "Enable Telluride LQ2 Dev"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
@@ -1144,7 +1141,7 @@ msgid "up to date, last checked {}"
 msgstr ""
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
-msgid "sunnypilot Unavailable"
+msgid "Telluride LQ2 Dev Unavailable"
 msgstr ""
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
@@ -1166,4 +1163,3 @@ msgstr ""
 #: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
 msgid "camera starting"
 msgstr ""
-

@@ -5,7 +5,7 @@ label: Toggles
 icon: toggles
 order: 5
 remote_configurable: true
-description: Core openpilot feature toggles
+description: Core system feature toggles
 sections:
 - id: core_toggles
   title: ''
@@ -14,8 +14,8 @@ sections:
   - key: OpenpilotEnabledToggle
     widget: toggle
     needs_onroad_cycle: true
-    title: Enable sunnypilot
-    description: Use the sunnypilot system for adaptive cruise control and lane keep driver assistance. Your attention is
+    title: Enable Telluride LQ2 Dev
+    description: Enable driver assistance. On the Telluride, Kia controls adaptive cruise. Your attention is
       required at all times to use this feature.
     enablement:
     - $ref: '#/macros/offroad'
@@ -27,7 +27,7 @@ sections:
   - key: AlwaysOnDM
     widget: toggle
     title: Always-On Driver Monitoring
-    description: Enable driver monitoring even when sunnypilot is not engaged.
+    description: Enable driver monitoring even when the system is not engaged.
   - key: IsMetric
     widget: toggle
     title: Use Metric System
